@@ -49,7 +49,7 @@ class GregorianAlgorithmTest extends TestCase
     }
 
     #[DataProvider('gregorianDateProvider')]
-    public function testIsValidDate($d, $m, $y)
+    public function testIsValidDate($d, $m, $y, $jd)
     {
         $this->assertTrue($this->algorithm->isValidDate($d, $m, $y));
     }
@@ -70,7 +70,7 @@ class GregorianAlgorithmTest extends TestCase
     }
 
     #[DataProvider('gregorianDateProvider')]
-    public function testConstructDateValues($d, $m, $y)
+    public function testConstructDateValues($d, $m, $y, $jd)
     {
         $date = $this->algorithm->constructDateValue($d, $m, $y);
         $this->assertSame($d, $date->getMonthDay());

@@ -4,12 +4,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    # Library has no composer.lock, so only major constraint bumps are useful.
-    ignore:
-      - dependency-name: "*"
-        update-types:
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -18,4 +12,4 @@ updates:
     groups:
       github-actions:
         patterns:
-          - "*"
+          - "actions/*"

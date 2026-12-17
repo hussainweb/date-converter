@@ -28,7 +28,7 @@ abstract class DateFormatter implements DateFormatterInterface
      */
     public function format($format)
     {
-        $timestamp = null;
+        $gregorianDate = null;
 
         $year = $this->date->getYear();
         $month = $this->date->getMonth();
@@ -98,11 +98,17 @@ abstract class DateFormatter implements DateFormatterInterface
                         break;
 
                     default:
-                        // Pass it on to date() function.
-                        if (is_null($timestamp)) {
-                            $timestamp = jdtounix($this->algorithm->toJulianDay($this->date));
+                        if (!ctype_alpha($format_char)) {
+                            $return .= $format_char;
+                            break;
                         }
-                        $return .= date($format_char, $timestamp);
+                        if (is_null($gregorianDate)) {
+                            $jd = (int) $this->algorithm->toJulianDay($this->date);
+                            [$gMonth, $gDay, $gYear] = explode('/', jdtogregorian($jd));
+                            $gregorianDate = (new \DateTimeImmutable('1970-01-01 00:00:00', new \DateTimeZone('UTC')))
+                                ->setDate((int) $gYear, (int) $gMonth, (int) $gDay);
+                        }
+                        $return .= $gregorianDate->format($format_char);
                 }
             }
         }

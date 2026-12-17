@@ -53,6 +53,8 @@ class GregorianDateFormatterTest extends TestCase
             [1, 2, 2017, 't', '28'],
             [1, 2, 2016, 't', '29'],
             [1, 1, 2017, '\Y = Y', 'Y = 2017'],
+            [31, 12, 1969, 'd-M-Y', '31-Dec-1969'],
+            [15, 8, 1947, 'l, j F Y', 'Friday, 15 August 1947'],
         ];
     }
 }

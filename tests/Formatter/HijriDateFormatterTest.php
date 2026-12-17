@@ -60,6 +60,8 @@ class HijriDateFormatterTest extends TestCase
             [1, 10, 1438, 't', '29'],
             [1, 12, 1439, 't', '30'],
             [1, 1, 1438, '\Y = Y', 'Y = 1438'],
+            [22, 10, 1389, 'j F Y', '22 Shawwalul Mukarram 1389'],
+            [22, 10, 1389, 'l, d-M-Y', 'Wednesday, 22-Shawwal-1389'],
         ];
     }
 }

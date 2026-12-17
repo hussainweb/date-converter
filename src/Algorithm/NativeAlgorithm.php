@@ -27,7 +27,12 @@ class NativeAlgorithm implements AlgorithmInterface
         if (!$date instanceof NativeDate) {
             throw new \InvalidArgumentException("The date must be NativeDate");
         }
-        return unixtojd($date->getTimeStamp());
+        $timestamp = $date->getTimestamp();
+        return gregoriantojd(
+            (int) gmdate('n', $timestamp),
+            (int) gmdate('j', $timestamp),
+            (int) gmdate('Y', $timestamp)
+        );
     }
 
     /**

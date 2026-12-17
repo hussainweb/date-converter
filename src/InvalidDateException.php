@@ -9,17 +9,17 @@ class InvalidDateException extends \RuntimeException
      */
     protected $errors;
 
-    public function __construct(array $errors, $code = 0, \Exception $previous = null)
+    public function __construct(array $errors, $code = 0, ?\Throwable $previous = null)
     {
         $this->errors = $errors;
 
         // Construct a message.
         $message = "";
-        foreach ($errors['warnings'] as $code => $warning) {
-            $message .= sprintf("WARNING: %s: %s\n", $code, $warning);
+        foreach ($errors['warnings'] as $warning_code => $warning) {
+            $message .= sprintf("WARNING: %s: %s\n", $warning_code, $warning);
         }
-        foreach ($errors['errors'] as $code => $error) {
-            $message .= sprintf("ERROR: %s: %s\n", $code, $error);
+        foreach ($errors['errors'] as $error_code => $error) {
+            $message .= sprintf("ERROR: %s: %s\n", $error_code, $error);
         }
 
         parent::__construct($message, $code, $previous);

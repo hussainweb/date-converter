@@ -2,7 +2,7 @@
 
 [![Latest Version](https://img.shields.io/github/v/release/hussainweb/date-converter?style=flat-square)](https://github.com/hussainweb/date-converter/releases)
 [![Software License](https://img.shields.io/badge/license-GPLv2-brightgreen.svg?style=flat-square)](LICENSE.md)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/hussainweb/date-converter/test.yml?style=flat-square)](https://github.com/hussainweb/date-converter/actions/workflows/test.yml)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/hussainweb/date-converter/test.yml?branch=main&style=flat-square)](https://github.com/hussainweb/date-converter/actions/workflows/test.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/hussainweb/date-converter.svg?style=flat-square)](https://packagist.org/packages/hussainweb/date-converter)
 
 Date Converter is a PHP library to convert dates across various calendars, including Gregorian, Hijri (various algorithms), and Unix timestamp (Native) representations.

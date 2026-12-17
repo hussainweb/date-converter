@@ -51,7 +51,7 @@ class NativeAlgorithmTest extends TestCase
     }
 
     #[DataProvider('nativeDateProvider')]
-    public function testIsValidDate($ts, $d, $m, $y)
+    public function testIsValidDate($ts, $d, $m, $y, $jd)
     {
         $this->assertTrue($this->algorithm->isValidDate($d, $m, $y));
     }
@@ -69,7 +69,7 @@ class NativeAlgorithmTest extends TestCase
     }
 
     #[DataProvider('nativeDateProvider')]
-    public function testConstructDateValues($ts, $d, $m, $y)
+    public function testConstructDateValues($ts, $d, $m, $y, $jd)
     {
         $date = $this->algorithm->constructDateValue($d, $m, $y);
         $this->assertSame($ts, $date->getTimestamp());
